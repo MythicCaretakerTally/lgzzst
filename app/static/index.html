@@ -1,0 +1,142 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>冰火岛加密期权策略宝</title>
+    <link rel="stylesheet" href="/static/styles.css?v=11" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>冰火岛加密期权策略宝</h1>
+          <p>Crypto Options Strategy Assistant · 当前支持 BTC / ETH</p>
+        </div>
+        <div class="top-actions">
+          <div class="asset-switch" id="assetGroup" aria-label="选择标的">
+            <button class="segment active" type="button" data-asset="BTC">BTC</button>
+            <button class="segment" type="button" data-asset="ETH">ETH</button>
+          </div>
+          <div class="status">
+            <span id="spot">BTC --</span>
+            <span id="updatedAt">尚未生成</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="control-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>快捷观点</h2>
+            <span>适合新手玩家</span>
+          </div>
+          <div class="segmented" id="directionGroup">
+            <button class="segment active" type="button" data-direction="bullish">看涨</button>
+            <button class="segment" type="button" data-direction="bearish">看跌</button>
+            <button class="segment" type="button" data-direction="range">看横盘</button>
+          </div>
+          <div class="segmented" id="horizonGroup">
+            <button class="segment" type="button" data-days="7">未来一周</button>
+            <button class="segment active" type="button" data-days="30">未来一个月</button>
+            <button class="segment" type="button" data-days="90">未来三个月</button>
+          </div>
+          <button id="quickBtn" class="primary" type="button">生成快捷策略</button>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>复杂需求</h2>
+            <span>由你的大模型解析</span>
+          </div>
+          <textarea id="promptInput" rows="6" placeholder="输入你的观点、目标价、时间范围、风险偏好或是否想收权利金。"></textarea>
+          <div class="action-row">
+            <button id="generateBtn" class="primary" type="button">生成策略</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="result-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>观点识别</h2>
+            <span id="llmBadge">规则解析</span>
+          </div>
+          <div id="intentBox" class="kv"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>市场研判</h2>
+          </div>
+          <div id="marketBox" class="brief"></div>
+        </article>
+      </section>
+
+      <section class="panel strategy-panel">
+        <div class="panel-head">
+          <h2 id="strategyName">推荐策略</h2>
+          <span id="strategyMeta">等待生成</span>
+        </div>
+        <div id="legsTable" class="legs-table"></div>
+        <div id="metrics" class="metrics"></div>
+      </section>
+
+      <section class="payoff-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Payoff 图</h2>
+            <span>到期盈亏估算，单位 USD</span>
+          </div>
+          <div id="payoffChart" class="payoff-chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>AI解读</h2>
+            <span>教育用途</span>
+          </div>
+          <div id="explanation" class="explanation">输入观点后生成策略。</div>
+          <ul id="riskList" class="risk-list"></ul>
+        </article>
+      </section>
+
+      <section class="support-panel" aria-label="打赏支持">
+        <h2>打赏支持冰火岛社区</h2>
+        <p>EVM Wallet：<span>0x29f091DAA3dfee8100645ee24239bCC3ae174B42</span></p>
+      </section>
+
+      <footer class="console">
+        <div class="console-head">
+          <span>状态</span>
+          <div id="log">页面已加载。</div>
+        </div>
+        <div class="model-config">
+          <div class="model-status">
+            <strong id="modelStatus">模型状态：检查中</strong>
+            <span id="modelHint">复杂需求需要配置大模型。</span>
+          </div>
+          <div class="model-fields">
+            <label>
+              <span>Base URL</span>
+              <input id="llmBaseUrl" type="url" placeholder="https://api.deepseek.com/v1" autocomplete="off" />
+            </label>
+            <label>
+              <span>模型名称</span>
+              <input id="llmModel" type="text" placeholder="deepseek-v4-flash" autocomplete="off" />
+            </label>
+            <label>
+              <span>API Key</span>
+              <input id="llmApiKey" type="password" placeholder="只保存在本地 .env" autocomplete="new-password" />
+            </label>
+            <button id="testModelBtn" class="ghost" type="button">测试模型</button>
+            <button id="saveModelBtn" class="primary small-primary" type="button">保存配置</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script src="/static/app.js?v=11"></script>
+  </body>
+</html>
